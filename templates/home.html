@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>ჩემი Todo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8faf9; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 50px auto; background: white; padding: 30px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); position: relative; }
+        .auth-box { position: absolute; top: 20px; right: 20px; }
+        .btn-auth { background: #e8f5e9; color: #2e7d32; padding: 8px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.85rem; border: 1px solid #c8e6c9; }
+        .header-title { margin-bottom: 30px; }
+        .task-card { background: #fff; border: 1px solid #edf2f0; padding: 15px; border-radius: 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .urgent { border-left: 6px solid #ff5252; background: #fffcfc; }
+        .btn-add { background: #2e7d32; color: white; border: none; padding: 12px 20px; border-radius: 12px; cursor: pointer; font-weight: 600; }
+        input[type="text"] { flex: 1; padding: 12px; border: 2px solid #f0f0f0; border-radius: 12px; outline: none; }
+        .completed-text { text-decoration: line-through; color: #b0b0b0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="auth-box">
+            {% if email == 'guest' %}
+                <a href="/login_page" class="btn-auth"> შესვლა</a>
+            {% else %}
+                <span style="font-size: 0.8rem; margin-right: 10px;">{{ email }}</span>
+                <a href="/logout" class="btn-auth" style="color: #d32f2f; border-color: #ffa39e;">გამოსვლა</a>
+            {% endif %}
+        </div>
+
+        <div class="header-title">
+            <h1 style="color: #2e7d32; margin: 0;"> Todo App</h1>
+            <p style="color: #888;">სტუმრის სტატუსი: <b>{{ email }}</b></p>
+        </div>
+
+        <form action="/add" method="POST" style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
+            <input type="text" name="task" placeholder="რა გავაკეთოთ დღეს?" required>
+            <label title="სასწრაფო"><input type="checkbox" name="urgent"> სასწრაფოა!</label>
+            <button type="submit" class="btn-add">დამატება</button>
+        </form>
+
+        <h3 style="color: #d32f2f;"> შესასრულებელი</h3>
+        {% for task in active %}
+        <div class="task-card {% if task.is_urgent %}urgent{% endif %}">
+            <span>{{ task.content }}</span>
+            <a href="{{ url_for('toggle', l_type='active', t_id=loop.index0) }}">
+                <button style="background: #e8f5e9; color: #2e7d32; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer;">შესრულება</button>
+            </a>
+        </div>
+        {% endfor %}
+
+        <h3 style="color: #2e7d32;">დასრულებული</h3>
+        {% for task in completed %}
+        <div class="task-card">
+            <span class="completed-text">{{ task.content }}</span>
+            <a href="{{ url_for('toggle', l_type='completed', t_id=loop.index0) }}">
+                <button style="background: #f0f0f0; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer;">დაბრუნება</button>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

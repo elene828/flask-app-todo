@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>ავტორიზაცია</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f0f7f4; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.05); width: 320px; text-align: center; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #f0f0f0; border-radius: 10px; outline: none; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #2e7d32; color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; margin-top: 10px; }
+        .links { margin-top: 15px; font-size: 0.8rem; }
+        a { color: #2e7d32; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>შესვლა</h2>
+        <form action="/login" method="POST">
+            <input type="email" name="email" placeholder="ელ-ფოსტა" required>
+            <input type="password" name="password" placeholder="პაროლი" required>
+            <button type="submit">შესვლა</button>
+        </form>
+        <div class="links">
+            <a href="/forgot-password">დაგავიწყდა პაროლი?</a><br><br>
+            <a href="/">← უკან დაბრუნება</a>
+        </div>
+    </div>
+</body>
+</html>
